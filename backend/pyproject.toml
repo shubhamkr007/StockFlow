@@ -1,0 +1,20 @@
+[project]
+name = "stockflow-backend"
+version = "1.0.0"
+description = "Inventory & Order Management System API (FastAPI)"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "C4", "SIM"]
+ignore = ["B008"]  # FastAPI uses callables in argument defaults (Depends/Query).
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
